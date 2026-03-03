@@ -1,0 +1,158 @@
+{
+  "info": {
+    "name": "Warehouse Calculator API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "backend_full_test_collection"
+  },
+  "item": [
+    {
+      "name": "Units",
+      "item": [
+        {
+          "name": "Get all units",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://127.0.0.1:8000/api/units"
+          }
+        },
+        {
+          "name": "Create unit",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Content-Type","value":"application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Килограмм\", \"short_name\": \"кг\"}"
+            },
+            "url": "http://127.0.0.1:8000/api/units"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Materials",
+      "item": [
+        {
+          "name": "Get all materials",
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:8000/api/materials"
+          }
+        },
+        {
+          "name": "Create material",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Content-Type","value":"application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Цемент\", \"quantity\": 100, \"unit_id\": 1}"
+            },
+            "url": "http://127.0.0.1:8000/api/materials"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get all products",
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:8000/api/products"
+          }
+        },
+        {
+          "name": "Create product with recipe",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Content-Type","value":"application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Стол\",\"quantity\":5,\"min_quantity\":1,\"materials\":[{\"material_id\":1,\"quantity_per_unit\":6}]}"
+            },
+            "url": "http://127.0.0.1:8000/api/products"
+          }
+        },
+        {
+          "name": "Get product recipe",
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:8000/api/products/1/recipe"
+          }
+        },
+        {
+          "name": "Update product recipe",
+          "request": {
+            "method": "PUT",
+            "header": [{"key":"Content-Type","value":"application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"materials\":[{\"material_id\":1,\"quantity_per_unit\":8}]}"
+            },
+            "url": "http://127.0.0.1:8000/api/products/1/recipe"
+          }
+        },
+        {
+          "name": "Calculate materials for product",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Content-Type","value":"application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"quantity\": 2}"
+            },
+            "url": "http://127.0.0.1:8000/api/products/1/calculate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Productions",
+      "item": [
+        {
+          "name": "Create production",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Content-Type","value":"application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"product_id\": 1, \"quantity\": 2}"
+            },
+            "url": "http://127.0.0.1:8000/api/productions"
+          }
+        },
+        {
+          "name": "Get all productions",
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:8000/api/productions"
+          }
+        },
+        {
+          "name": "Get production history",
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:8000/api/productions/history"
+          }
+        },
+        {
+          "name": "Filter history by product",
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:8000/api/productions/history?product_id=1"
+          }
+        },
+        {
+          "name": "Filter history by date",
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:8000/api/productions/history?date_from=01.01.2026&date_to=31.12.2026"
+          }
+        }
+      ]
+    }
+  ]
+}
