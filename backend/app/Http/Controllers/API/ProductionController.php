@@ -85,4 +85,18 @@ class ProductionController extends Controller
 
         return ProductionHistoryResource::collection($productions);
     }
+
+    /**
+     * Список производственных операций с пагинацией
+     */
+    public function index(Request $request)
+    {
+        $perPage = max(1, min((int) $request->query('per_page', 20), 100));
+
+        $productions = Production::with(['product', 'materials'])
+            ->latest('created_at')
+            ->paginate($perPage);
+
+        return ProductionHistoryResource::collection($productions);
+    }
 }
