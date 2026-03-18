@@ -1,38 +1,57 @@
-# frontend
+﻿# MaterialFlow
 
-This template should help get you started developing with Vue 3 in Vite.
+This project now supports two runtime modes.
 
-## Recommended IDE Setup
+## Mode 1: Electron Desktop (local data)
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- Frontend runs in Electron renderer.
+- Business logic and storage run in Electron main process.
+- Data file: `%APPDATA%/MaterialFlow/materialflow-data.json`.
 
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+Run:
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Compile and Minify for Production
+If your shell has `ELECTRON_RUN_AS_NODE=1`:
+
+```powershell
+$env:ELECTRON_RUN_AS_NODE=''
+npm run dev
+```
+
+## Mode 2: Web + Laravel API
+
+- Frontend runs in browser via Vite.
+- API calls go to `http://localhost:8000/api`.
+- Requires Laravel backend dependencies (`backend/vendor`) and migrated DB.
+
+Run both frontend and backend together:
 
 ```sh
-npm run build
+npm run dev:web:api
 ```
+
+`npm run backend:serve` automatically tries to find PHP (including winget install paths).
+
+Or run separately:
+
+```sh
+# terminal 1
+cd ../frontend
+npm run backend:serve
+
+# terminal 2
+cd ../frontend
+npm run dev:web
+```
+
+## Build Windows installer
+
+```sh
+npm run build:electron
+```
+
+Output: `release/`.

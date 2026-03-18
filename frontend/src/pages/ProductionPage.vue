@@ -1,8 +1,7 @@
 ﻿<script setup>
 import { computed, onMounted, ref } from 'vue'
-import http from '@/api/http'
 import { getProducts } from '@/api/products.api'
-import { produce } from '@/api/productions.api'
+import { calculateProduction, produce } from '@/api/productions.api'
 
 const products = ref([])
 const selectedProductId = ref('')
@@ -53,12 +52,11 @@ async function calculate() {
   errorMessage.value = ''
 
   try {
-    const response = await http.post('/production/calculate', {
-      product_id: Number(selectedProductId.value),
-      quantity: Number(quantity.value),
-    })
+    const payload = await calculateProduction(
+      Number(selectedProductId.value),
+      Number(quantity.value),
+    )
 
-    const payload = response.data?.data ?? {}
     materialsNeeded.value = payload.materials ?? []
     canProduce.value = Boolean(payload.can_produce)
   } catch (error) {

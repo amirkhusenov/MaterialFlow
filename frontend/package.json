@@ -1,11 +1,18 @@
 {
-  "name": "frontend",
-  "version": "0.0.0",
+  "name": "materialflow-desktop",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
+  "main": "electron/main.cjs",
   "scripts": {
-    "dev": "vite",
+    "dev": "npm run dev:electron",
+    "dev:web": "vite",
+    "backend:serve": "node scripts/backend-serve.cjs",
+    "dev:web:api": "concurrently -k \"npm run backend:serve\" \"vite\"",
+    "dev:electron": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
+    "start": "electron .",
     "build": "vite build",
+    "build:electron": "npm run build && electron-builder",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -14,8 +21,29 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.3",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^38.3.0",
+    "electron-builder": "^26.0.12",
     "vite": "^7.3.1",
-    "vite-plugin-vue-devtools": "^8.0.5"
+    "vite-plugin-vue-devtools": "^8.0.5",
+    "wait-on": "^9.0.2"
+  },
+  "build": {
+    "appId": "com.materialflow.desktop",
+    "productName": "MaterialFlow",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    }
   },
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
