@@ -2,33 +2,42 @@
 
 namespace Database\Seeders;
 
+use App\Models\Material;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
-use App\Models\Material;
-
 class MaterialSeeder extends Seeder
 {
+    use WithoutModelEvents;
+
     public function run(): void
     {
-        $kg = Unit::where('short_name', 'кг')->first();
-
-        Material::insert([
+        $rows = [
             [
                 'name' => 'Металл',
-                'unit_id' => $kg->id,
+                'unit' => 'кг',
                 'quantity' => 100,
+                'min_quantity' => 20,
             ],
             [
                 'name' => 'Дерево',
-                'unit_id' => $kg->id,
+                'unit' => 'кг',
                 'quantity' => 200,
+                'min_quantity' => 30,
             ],
             [
                 'name' => 'Цемент',
-                'unit_id' => $kg->id,
+                'unit' => 'кг',
                 'quantity' => 150,
+                'min_quantity' => 25,
             ],
-        ]);
+        ];
+
+        foreach ($rows as $row) {
+            Material::updateOrCreate(
+                ['name' => $row['name']],
+                $row,
+            );
+        }
     }
 }
